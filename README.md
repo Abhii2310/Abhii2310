@@ -6,10 +6,10 @@
 
 <br />
 
-<a href="https://abhii2310.github.io/Abhii2310/game/"><img src="./assets/impact.webp" width="100%" alt="IMPACT, an arcade game: slow time, smash through swarms in chain explosions and take down a boss. Click to play." /></a>
+<a href="https://abhii2310.github.io/impact/"><img src="./assets/impact.webp" width="100%" alt="IMPACT, an arcade game: slow time, smash through swarms in chain explosions and take down a boss. Click to play." /></a>
 
 <p align="center">
-<a href="https://abhii2310.github.io/Abhii2310/game/"><b>▶&nbsp; Play IMPACT</b></a><br />
+<a href="https://abhii2310.github.io/impact/"><b>▶&nbsp; Play IMPACT</b></a> &nbsp;·&nbsp; <a href="https://github.com/Abhii2310/impact">★&nbsp; Star it</a><br />
 Hold to slow time. Release to smash. Everything you break builds your city.
 </p>
 
