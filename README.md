@@ -1,113 +1,40 @@
-# 👋 Hey, I’m Abhishek <>
+<img src="./assets/builder.svg" width="100%" alt="Abhishek Hosmani, builder. I love building things that create impact. A crane builds the word BUILDER out of blocks, a wrecking ball knocks it down, and it gets built again." />
 
-> I don’t just write code — I design systems that *think, scale, and survive*.
+<p align="center">
+<a href="https://www.linkedin.com/in/abhishek-hosmani-b3a9b135b"><b>LinkedIn</b></a> &nbsp;·&nbsp; <a href="mailto:hosmaniabhishek734@gmail.com"><b>Email</b></a>
+</p>
 
----
+<br />
 
-## 🚀 About Me 
+<a href="https://abhii2310.github.io/Abhii2310/game/"><img src="./assets/impact.webp" width="100%" alt="IMPACT, an arcade game: slow time, smash through swarms in chain explosions and take down a boss. Click to play." /></a>
 
-I’m a **Full Stack & Cloud-Native Engineer** who loves turning complex ideas into **clean, production-ready systems**.  
-My work lives at the intersection of **Backend Engineering, DevOps, AI, and System Design**.
+<p align="center">
+<a href="https://abhii2310.github.io/Abhii2310/game/"><b>▶&nbsp; Play IMPACT</b></a><br />
+Hold to slow time. Release to smash. Everything you break builds your city.
+</p>
 
-I believe:
-- Clean architecture > clever hacks  
-- Automation > repetition  
-- Understanding *why* > memorizing *how*
+<br />
 
----
+### Things I've built
 
-## 🧠 What I’m Currently Building
+<p align="center">
+<a href="https://rekrutly-seven.vercel.app"><img src="./assets/tile-rekrutly.webp" width="415" alt="Rekrutly, an AI agent for hiring that waits for your OK" /></a>
+<a href="https://forge-x-the-last-heist.vercel.app"><img src="./assets/tile-game.webp" width="415" alt="The Last Heist, a stealth game on a locked campus" /></a>
+<a href="https://llm-council-blue.vercel.app"><img src="./assets/tile-council.webp" width="415" alt="LLM Council, where many models answer and one wins" /></a>
+<a href="https://drone-delivery-tau.vercel.app"><img src="./assets/tile-skygrid.webp" width="415" alt="SkyGrid, a control room for delivery drones, built as a team" /></a>
+</p>
 
-🔹 **Cloud-native microservices** with Spring Boot & Python  
-🔹 **AI-powered systems** (OCR, ML pipelines, GenAI apps)  
-🔹 **DevSecOps pipelines** with CI/CD, monitoring & security baked in  
-🔹 **Blockchain & cryptography-based systems** for secure data flow  
+<p align="center">
+Code: <a href="https://github.com/Abhii2310/Rekrutly">Rekrutly</a> &nbsp;·&nbsp; <a href="https://github.com/Abhii2310/forge-x-the-last-heist">The Last Heist</a> &nbsp;·&nbsp; <a href="https://github.com/Abhii2310/drone-delivery">SkyGrid</a>
+</p>
 
-> I focus on **real-world problems**.
+| Also built | What it does |
+|:--|:--|
+| [**LLVM Peephole**](https://github.com/Abhii2310/llvm-peehole-optimizer) | Swaps slow compiler instructions for faster ones |
+| [**OrderSync**](https://github.com/Abhii2310/order-sync-microservices) | Orders and inventory as FastAPI microservices |
+| [**Spring Boot Microservices**](https://github.com/Abhii2310/SPRINGBOOT-MICROSERVICES) | A shop in Java, with Eureka and an API gateway |
+| [**BlockSense**](https://github.com/Abhii2310/blocksense-validation-benchmark) | Times serial against parallel transaction validation |
 
----
+<br />
 
-## 🛠 Tech Stack (Battle-Tested)
-
-### Languages
-Python | Java | C | C++ | JavaScript | R
-
-
-### Backend & APIs
-Spring Boot | REST APIs | Microservices | OAuth | JWT
-
-
-### DevOps & Cloud
-Docker | Kubernetes | GitHub Actions | AWS | Terraform
-Prometheus | Grafana | CI/CD
-
-
-### AI / ML
-OCR | Computer Vision | Transformers | CNNs | Model Deployment
-
-
-### Databases & Tools
-SQL | DBMS | Git | Linux | Figma
-
-## 🧩 Signature Projects (What Sets Me Apart)
-
-⚡ **VentureMind.ai**  
-An AI-powered idea validation and planning platform that helps founders brainstorm, structure, and refine startup ideas.  
-Transforms raw thoughts into actionable business insights using GenAI.
-
-⚡ **Intelligent OCR System**  
-Automated Kannada & English document data extraction using AI — complete end-to-end pipeline from dataset creation and model training to deployment and database integration.
-
-⚡ **Cloud-Native DevSecOps Platform**  
-End-to-end DevSecOps solution with secure CI/CD pipelines, automated security scans, real-time monitoring, AI-based anomaly detection, and self-healing cloud infrastructure.
-
-⚡ **AI-Powered Recommendation Systems**  
-Crop, fertilizer, and plant disease prediction platforms built using real agricultural datasets to improve yield and decision-making.
-
-⚡ **Microservices-Based Marketplaces**  
-Scalable backend architectures with service discovery, API gateways, fault tolerance, and clean inter-service communication.
-
----
-
-## 📈 Engineering Mindset
-
-✔ System design before coding  
-✔ Scalability & fault tolerance matter  
-✔ Security is not optional  
-✔ Documentation is part of the product  
-
-I write code assuming **someone else will maintain it tomorrow**.
-
----
-
-## 🧪 What I’m Exploring Next
-
-- Advanced **System Design**
-- **Distributed Systems**
-- **GenAI SaaS products**
-- **Cloud cost optimization**
-- **High-scale backend architectures**
-
----
-
-## 🤝 Let’s Collaborate If You’re Into
-
-- Building meaningful products  
-- Solving hard backend problems  
-- AI + Cloud + DevOps  
-- Clean, maintainable codebases  
-
----
-
-## 📫 Reach Me
-
-📧 **Email:** hosmaniabhishek734@gmail.com  
-📞 **Phone:** +91 9663275666  
-💼 **LinkedIn:** https://www.linkedin.com/in/abhishek-hosmani-b3a9b135b  
-
----
-
-> *“Good developers write code. Great developers design systems.”*  
-— That’s the path I’m on.
-
-⭐ If you like what you see, feel free to explore my repositories.
+<img src="./assets/belt.svg" width="100%" alt="Tools: TypeScript, Python, Java, React, Next.js, FastAPI, Spring Boot, Supabase, Docker, Phaser." />
