@@ -101,7 +101,7 @@ const SCALE = [0, 3, 5, 7, 10];
 const hz = (semi) => 110 * 2 ** (semi / 12);
 function sequencer() {
   if (!AC || AC.state !== 'running') return;
-  const playing = G.mode === 'play', step = 60 / 138 / 4;
+  const playing = G.mode === 'play' && !paused, step = 60 / 138 / 4;
   muffle.frequency.setTargetAtTime(G.aim ? 420 : 14000, AC.currentTime, 0.05);
   while (nextNote < AC.currentTime + 0.12) {
     const i = note % 16, bar = floor(note / 16) % 4, root = [0, 0, -4, -2][bar];
@@ -126,7 +126,7 @@ const sfx = {
 };
 
 /* ---------- State ---------- */
-let G, best = 0;
+let G, best = 0, paused = false;
 try { best = +localStorage.getItem('impact-best') || 0; } catch (e) { /* storage off */ }
 const ptr = { x: 0, y: 0, active: false };
 const auto = { wait: 0.3, hold: 0, x: 0, y: 0 };
@@ -139,6 +139,7 @@ const KIND = {
 };
 
 function newGame(mode) {
+  paused = false;
   G = { mode, time: 0, age: 0, score: 0, combo: 0, comboT: 0, chain: 0, hp: 3, inv: 2.2, cd: 0, focus: 1,
     p: { x: W / 2, y: H * 0.55, face: -1.57 }, aim: null, dash: null,
     foes: [], shots: [], warps: [], booms: [], sparks: [], shards: [], rings: [], texts: [], bricks: [], trail: [],
@@ -639,6 +640,7 @@ function draw() {
     ctx.save(); ctx.translate(W - 30 - i * 30, 32); ctx.fillStyle = i < G.hp ? C.amber : '#2a2638'; shape(4, 11); ctx.fill(); ctx.restore();
   }
   if (!RECORD) label(muted ? 'SOUND OFF' : 'SOUND ON', W - 20, 62, 12, '#8b87a3', 'right', 700);
+  if (G.mode === 'play') label(paused ? 'RESUME' : 'PAUSE', W - 20, 92, 12, '#8b87a3', 'right', 700);
   if (G.boss && !G.boss.dying) {
     const bw = min(360, W * 0.42);
     for (let i = 0; i < G.boss.max; i++) { ctx.fillStyle = i < G.boss.hp ? C.red : '#2a1420'; ctx.fillRect(W / 2 - bw / 2 + i * (bw / G.boss.max), 24, bw / G.boss.max - 3, 10); }
@@ -679,6 +681,11 @@ function draw() {
     if (G.over > 0.9) label('TAP TO GO AGAIN', W / 2, H * 0.68, 24, C.white);
     ctx.globalAlpha = 1;
   }
+  if (paused) {
+    ctx.fillStyle = 'rgba(6,5,12,.7)'; ctx.fillRect(0, 0, W, H);
+    punchType('PAUSED', W / 2, H * 0.44, min(96, W * 0.13), 4);
+    label('press Esc or P, or tap, to carry on', W / 2, H * 0.58, min(18, W * 0.032), '#c9c6da', 'center', 700);
+  }
   if (RECORD) {
     ctx.fillStyle = C.amber; ctx.beginPath(); ctx.roundRect(W / 2 - 132, H - 62, 264, 46, 23); ctx.fill();
     label('▶  CLICK TO PLAY', W / 2, H - 38, 21, '#170f00');
@@ -691,11 +698,17 @@ function toWorld(e) {
   ptr.x = (e.clientX - r.left) * (W / r.width); ptr.y = (e.clientY - r.top) * (H / r.height);
 }
 function toggleSound() { muted = !muted; if (master) master.gain.value = muted ? 0 : 0.5; }
+function setPaused(on) {
+  if (on && G.mode !== 'play') return;
+  paused = on; G.aim = null;
+}
 const canRestart = () => G.mode === 'demo' || (G.mode === 'over' && G.over > 0.9);
 cv.addEventListener('pointerdown', (e) => {
   toWorld(e);
   if (ptr.x > W - 130 && ptr.y > 46 && ptr.y < 82) { audioStart(); return toggleSound(); }
   if (G.mode === 'demo' && ptr.y > H - 40 && ptr.x < 220) { location.href = 'https://github.com/Abhii2310'; return; }
+  if (paused) return setPaused(false);
+  if (G.mode === 'play' && ptr.x > W - 130 && ptr.y >= 82 && ptr.y < 110) return setPaused(true);
   audioStart();
   ptr.active = true;
   if (canRestart()) { newGame('play'); return; }
@@ -707,15 +720,18 @@ cv.addEventListener('pointercancel', () => { G.aim = null; });
 cv.addEventListener('contextmenu', (e) => e.preventDefault());
 addEventListener('keydown', (e) => {
   if (e.key === 'm' || e.key === 'M') return toggleSound();
+  if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') { if (!e.repeat) setPaused(!paused); return; }
   if (e.key !== ' ' && e.key !== 'Enter') return;
   e.preventDefault();
   if (e.repeat) return;
+  if (paused) return setPaused(false);
   audioStart();
   if (canRestart()) return newGame('play');
   if (G.mode === 'play') G.aim = { held: 0 };
 });
 addEventListener('keyup', (e) => { if ((e.key === ' ' || e.key === 'Enter') && G.mode === 'play' && G.aim) launch(ptr.x, ptr.y); });
-document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume(); if (G) G.aim = null; });
+document.addEventListener('visibilitychange', () => { if (AC) document.hidden ? AC.suspend() : AC.resume(); if (document.hidden) setPaused(true); });
+addEventListener('blur', () => setPaused(true));
 addEventListener('resize', () => { fit(); G.p.x = clamp(G.p.x, 20, W - 20); G.p.y = clamp(G.p.y, 50, H - 20); });
 
 fit();
@@ -732,7 +748,7 @@ if (RECORD) {
   window.tick(38);
 } else {
   let last = performance.now();
-  const loop = (now) => { update(min(0.033, (now - last) / 1000)); last = now; draw(); requestAnimationFrame(loop); };
+  const loop = (now) => { if (!paused) update(min(0.033, (now - last) / 1000)); last = now; draw(); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
 }
 </script>
